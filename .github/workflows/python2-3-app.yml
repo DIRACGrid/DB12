@@ -73,3 +73,18 @@ jobs:
         python -m pip install pylint pytest mock
     - name: Run pylint
       run: pylint -E src/db12 tests
+
+  # The one check the branch ruleset requires: its name does not change with
+  # the matrices above.
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [pre-commit, pytest, pylint]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless every job passed or was skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "${RESULTS}"
+          [[ ! "${RESULTS}" =~ failure|cancelled ]]
