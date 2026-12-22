@@ -50,7 +50,7 @@ DB12 is a fully open source project, and you are welcome to contribute to it:
 ## Code quality
 
 To ensure the code meets DB12's coding conventions we recommend installing pre-commit system wide using your operating system's package manager.
-Alteratively, pre-commit is included in the Python3 development environment, see the development guide for details on how to create one.
+Alternatively, pre-commit is included in the Python3 development environment, see the development guide for details on how to create one.
 Once pre-commit is installed you can enable it by running:
 
 ```bash
